@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ./backend
+
+    container_name: worklog-backend
+    restart: unless-stopped
+
+    network_mode: host
+
+    environment:
+      MONGO_URL: "mongodb://127.0.0.1:27017"
+      DB_NAME: "worklog"
+
+  frontend:
+    build:
+      context: ./frontend
+
+    container_name: worklog-frontend
+    restart: unless-stopped
+
+    network_mode: host
+
+    depends_on:
+      - backend
